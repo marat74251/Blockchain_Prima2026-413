@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Просмотр блоков · Узел №4{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">ОБЗОР БЛОКЧЕЙНА</p>
+    <h1>Просмотр цепочки блоков</h1>
+    <p class="page-lead">Поиск по номеру или хэшу и просмотр параметров выбранного блока.</p>
+  </div>
+</header>
+
+<section class="section-block search-section">
+  <form class="search-form" id="block-search-form">
+    <label class="sr-only" for="block-search">Поиск по номеру или хэшу</label>
+    <input id="block-search" placeholder="⌕  Поиск по номеру или хэшу" autocomplete="off">
+    <button class="button button-primary" type="submit">Найти</button>
+    <button class="button button-outline" type="button" id="reset-search">Сброс</button>
+  </form>
+</section>
+
+<section class="block-browser">
+  <div class="block-list-column">
+    <div class="section-heading compact-heading">
+      <h2>Блоки</h2>
+      <span class="muted" id="blocks-count">Загрузка…</span>
+    </div>
+    <div class="block-list" id="block-list">
+      <div class="empty-state">Загружаем блоки…</div>
+    </div>
+  </div>
+  <div class="block-details-column">
+    <div class="section-heading compact-heading">
+      <h2>Информация о блоке</h2>
+      <span class="muted" id="selected-block-label">Блок не выбран</span>
+    </div>
+    <div class="detail-panel" id="block-details">
+      <div class="detail-placeholder">
+        <span class="placeholder-icon">▤</span>
+        <strong>Выберите блок из списка</strong>
+        <span>Здесь появятся его заголовок, хэш и сведения о транзакциях.</span>
+      </div>
+    </div>
+    <div class="hint-panel">Пустой запрос показывает все блоки. Если блок не найден, проверьте номер или хэш и нажмите «Сброс».</div>
+  </div>
+</section>
+{% endblock %}
