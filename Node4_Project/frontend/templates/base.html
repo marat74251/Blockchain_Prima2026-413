@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Узел №4 · KnowledgeCoin{% endblock %}</title>
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script defer src="/assets/js/app.js"></script>
+</head>
+<body data-page="{{ page }}">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-kicker">KNOWLEDGECOIN</span>
+        <span class="brand-name">Узел №4</span>
+        <span class="brand-caption">Полный узел частной сети</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link {% if page == 'dashboard' %}active{% endif %}" href="/">
+          <span class="nav-icon">⌂</span><span>Вход</span>
+        </a>
+        <a class="nav-link {% if page == 'create' %}active{% endif %}" href="/create">
+          <span class="nav-icon">＋</span><span>Создание</span>
+        </a>
+        <a class="nav-link {% if page == 'blocks' %}active{% endif %}" href="/blocks">
+          <span class="nav-icon">▤</span><span>Просмотр</span>
+        </a>
+        <a class="nav-link {% if page == 'help' %}active{% endif %}" href="/help">
+          <span class="nav-icon">?</span><span>Справка</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-status" id="sidebar-status">
+        <span class="status-dot"></span>
+        <span class="sidebar-status-title">Статус узла</span>
+        <span class="sidebar-status-value" id="sidebar-status-value">Проверка…</span>
+        <span class="sidebar-status-sub" id="sidebar-status-sub">Локальный узел №4</span>
+      </div>
+      <div class="sidebar-foot">Учебная реализация · Узел 4</div>
+    </aside>
+
+    <main class="main-area">
+      {% block content %}{% endblock %}
+      <footer class="page-footer">KnowledgeCoin · приложение полного узла №4</footer>
+    </main>
+  </div>
+</body>
+</html>

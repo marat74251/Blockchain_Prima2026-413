@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Создание блока · Узел №4{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">РАБОТА С БЛОКАМИ</p>
+    <h1>Создание нового блока</h1>
+    <p class="page-lead">Подготовьте шаблон, затем запустите Proof-of-Work для добавления блока в цепочку.</p>
+  </div>
+  <span class="status-pill status-neutral" id="create-state">Ожидание</span>
+</header>
+
+<section class="section-block form-section">
+  <h2>Параметры нового блока</h2>
+  <div class="form-grid">
+    <div class="field-card">
+      <label for="block-number">Номер блока</label>
+      <input id="block-number" value="Автоматически" readonly>
+      <small>Следующий номер после текущей вершины цепочки</small>
+      <span class="field-tag">АВТО</span>
+    </div>
+    <div class="field-card">
+      <label for="prev-hash">Предыдущий хэш</label>
+      <input id="prev-hash" value="Будет заполнен автоматически" readonly>
+      <small>Хэш последнего блока текущей цепочки</small>
+      <span class="field-tag">АВТО</span>
+    </div>
+    <div class="field-card">
+      <label for="block-time">Дата и время</label>
+      <input id="block-time" value="Определяется при подготовке" readonly>
+      <small>Время фиксируется в заголовке блока (UTC)</small>
+      <span class="field-tag">АВТО</span>
+    </div>
+    <div class="field-card">
+      <label for="nonce-value">Nonce</label>
+      <input id="nonce-value" value="Подбирается майнером" readonly>
+      <small>Значение находится автоматически при Proof-of-Work</small>
+      <span class="field-tag">АВТО</span>
+    </div>
+    <div class="field-card field-card-wide">
+      <label for="block-data">Данные блока</label>
+      <textarea id="block-data" maxlength="100" rows="3" placeholder="Например: Узел №4 · учебный блок"></textarea>
+      <small>Текст coinbase-транзакции. До 100 печатных символов.</small>
+      <span class="field-tag">ВВОД</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Подготовка хэша</h2>
+    <span class="status-pill status-neutral" id="hash-status">Не подготовлен</span>
+  </div>
+  <div class="status-panel hash-panel">
+    <div class="status-row"><span>Хэш блока</span><strong id="block-hash">Появится после успешного Proof-of-Work</strong></div>
+    <div class="status-row"><span>Алгоритм</span><strong>SHA-256</strong></div>
+    <div class="status-row"><span>Корень Меркла</span><strong class="hash-value" id="merkle-root">—</strong></div>
+    <div class="status-row"><span>Состояние</span><strong id="proof-state">Заполните данные и подготовьте шаблон</strong></div>
+    <div class="progress-track"><div class="progress-bar" id="mining-progress"></div></div>
+    <p class="panel-note" id="create-message">Нажмите «Подготовить блок». Номер, время, предыдущий хэш и nonce не вводятся вручную.</p>
+  </div>
+  <div class="button-row">
+    <button class="button button-primary" id="prepare-block">Подготовить блок</button>
+    <button class="button button-outline" id="mine-block" disabled>Создать блок</button>
+    <button class="button button-quiet" id="clear-form" type="button">Очистить</button>
+  </div>
+</section>
+{% endblock %}

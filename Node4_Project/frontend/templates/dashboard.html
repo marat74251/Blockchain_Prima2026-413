@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Информация о сети · Узел №4{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</p>
+    <h1>Информация о сети</h1>
+    <p class="page-lead">Состояние вашего полного узла и известных ему соседей.</p>
+  </div>
+  <button class="button button-secondary" id="refresh-network">↻ Обновить сеть</button>
+</header>
+
+<section class="stats-grid" aria-label="Сводка сети">
+  <article class="stat-card">
+    <span class="stat-label">Сеть</span>
+    <strong id="stat-network" class="stat-value">Загрузка…</strong>
+    <span class="stat-note">Параметры протокола</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Владелец сети · seed-узел</span>
+    <strong id="stat-owner" class="stat-value">Не задан</strong>
+    <span class="stat-note">Адрес первоначального подключения к сети</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Текущий узел</span>
+    <strong class="stat-value">Полный узел №4</strong>
+    <span class="stat-note">Активный узел вашей команды</span>
+  </article>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Узлы сети</h2>
+    <span class="muted" id="nodes-caption">Загрузка списка…</span>
+  </div>
+  <div class="node-grid" id="node-grid">
+    <div class="empty-state">Получаем информацию об узлах…</div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Статус узла</h2>
+    <span class="status-pill status-online" id="current-status">Активен</span>
+  </div>
+  <div class="status-panel">
+    <div class="status-row"><span>Текущий узел</span><strong id="current-node">Узел №4</strong></div>
+    <div class="status-row"><span>Тип узла</span><strong>Полный узел</strong></div>
+    <div class="status-row"><span>Высота цепочки</span><strong id="stat-height">—</strong></div>
+    <div class="status-row"><span>Известные узлы</span><strong id="stat-nodes">—</strong></div>
+    <div class="status-row"><span>Связь с соседями</span><strong id="peer-status">Проверка…</strong></div>
+    <div class="status-row"><span>Транзакции в ожидании</span><strong id="mempool-count">—</strong></div>
+    <div class="status-row"><span>Хэш последнего блока</span><strong class="hash-value" id="tip-hash">—</strong></div>
+    <p class="panel-note">Показатели берутся из локального состояния узла. Отсутствие соседей не мешает запуску приложения, но синхронизация с сетью будет недоступна.</p>
+  </div>
+</section>
+
+<section class="section-block wallet-section">
+  <div class="section-heading">
+    <div>
+      <h2>Кошелёк узла</h2>
+      <p class="muted">Нужен для получения награды за блок и подписания транзакций.</p>
+    </div>
+    <span class="status-pill status-neutral" id="wallet-status">Не подключён</span>
+  </div>
+  <div class="status-panel">
+    <div class="status-row"><span>Адрес кошелька</span><strong class="hash-value" id="wallet-address">Кошелёк не подключён</strong></div>
+    <div class="wallet-balance-grid" aria-live="polite">
+      <div class="wallet-balance-item"><span>Баланс</span><strong id="wallet-balance-total">—</strong></div>
+      <div class="wallet-balance-item"><span>Доступно для отправки</span><strong id="wallet-balance-spendable">—</strong></div>
+      <div class="wallet-balance-item"><span>Ожидается поступление</span><strong id="wallet-balance-incoming">—</strong></div>
+    </div>
+    <div class="wallet-actions">
+      <button class="button button-primary" type="button" id="create-wallet">Создать кошелёк</button>
+      <label class="file-button" for="wallet-file">Выбрать файл ключа</label>
+      <input class="hidden-file" type="file" id="wallet-file" accept=".key,.txt,text/plain">
+      <button class="button button-outline" type="button" id="login-wallet">Войти по файлу</button>
+      <a class="text-link hidden" id="download-wallet-key" href="/api/node4/wallet-backup">Скачать резервную копию ключа</a>
+    </div>
+    <p class="form-message" id="wallet-message" role="status"></p>
+    <div class="recovery-box hidden" id="recovery-box">
+      <strong>Фраза восстановления — сохраните её в надёжном месте</strong>
+      <p id="recovery-phrase"></p>
+      <small>Она даёт доступ к кошельку. Не отправляйте её другим людям.</small>
+    </div>
+  </div>
+</section>
+
+<section class="section-block transaction-section">
+  <div class="section-heading">
+    <div>
+      <h2>Отправка транзакции</h2>
+      <p class="muted">Создайте перевод. Узел сформирует транзакцию, подпишет её вашим ключом и проверит перед добавлением в mempool.</p>
+    </div>
+  </div>
+  <div class="status-panel">
+    <form id="transaction-form" class="transaction-form">
+      <div class="transaction-form-grid">
+        <div class="transaction-field transaction-field-wide">
+          <label for="transaction-recipient">Адрес получателя</label>
+          <input id="transaction-recipient" name="to_address" type="text" placeholder="Адрес KnowledgeCoin" autocomplete="off" required maxlength="100">
+        </div>
+        <div class="transaction-field">
+          <label for="transaction-amount">Сумма, KC</label>
+          <input id="transaction-amount" name="amount_kc" type="text" inputmode="decimal" placeholder="Например, 1.25" required autocomplete="off">
+          <small>До 8 знаков после запятой</small>
+        </div>
+        <div class="transaction-field">
+          <label for="transaction-fee">Комиссия, KC</label>
+          <input id="transaction-fee" name="fee_kc" type="text" inputmode="decimal" value="0.0001" autocomplete="off">
+          <small>Минимальная комиссия узла применяется при проверке</small>
+        </div>
+        <div class="transaction-field transaction-field-wide">
+          <label for="transaction-data">Дополнительные данные (необязательно)</label>
+          <input id="transaction-data" name="data" type="text" maxlength="100" placeholder="Короткий комментарий к переводу">
+          <small>До 100 печатных символов</small>
+        </div>
+      </div>
+      <div class="transaction-actions">
+        <button class="button button-primary" id="send-transaction" type="submit" disabled>Подписать и отправить</button>
+        <span class="muted" id="transaction-form-hint">Сначала создайте кошелёк или войдите по файлу ключа.</span>
+      </div>
+    </form>
+    <p class="form-message" id="transaction-message" role="status" aria-live="polite"></p>
+    <div id="last-transaction-status" class="last-transaction-status hidden" aria-live="polite">
+      <div class="last-transaction-heading"><strong>Последняя отправленная транзакция</strong><span id="last-transaction-badge" class="pill pill-wait">Проверка…</span></div>
+      <div class="transaction-id" id="last-transaction-id"></div>
+      <p id="last-transaction-description" class="muted"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section-block mempool-section">
+  <div class="section-heading">
+    <div>
+      <h2>Необработанные транзакции</h2>
+      <p class="muted">Транзакции, принятые узлом и ожидающие включения в блок.</p>
+    </div>
+    <button class="button button-outline" type="button" id="refresh-mempool">Обновить список</button>
+  </div>
+  <div class="mempool-heading"><span id="mempool-list-count" class="muted">Загрузка…</span></div>
+  <div id="mempool-list" class="mempool-list" aria-live="polite">
+    <div class="empty-state">Загружаем транзакции…</div>
+  </div>
+</section>
+
+<section class="section-block connection-section">
+  <div class="section-heading">
+    <div>
+      <h2>Подключение к сети</h2>
+      <p class="muted">Введите HTTP-адрес известного узла, например адрес владельца сети.</p>
+    </div>
+  </div>
+  <form class="connect-form" id="connect-form">
+    <label class="sr-only" for="peer-url">Адрес соседнего узла</label>
+    <input id="peer-url" name="url" placeholder="http://192.168.1.10:5000" autocomplete="url">
+    <button class="button button-primary" type="submit">Подключить узел</button>
+  </form>
+  <p class="form-message" id="connect-message" role="status"></p>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Справка · Узел №4{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ</p>
+    <h1>Справка</h1>
+    <p class="page-lead">Назначение приложения, последовательность работы и основные термины.</p>
+  </div>
+</header>
+
+<section class="help-card help-intro">
+  <span class="help-label">НАЗНАЧЕНИЕ</span>
+  <h2>Приложение полного узла блокчейна</h2>
+  <p>Программа запускает Узел №4 сети KnowledgeCoin. Узел хранит локальную копию цепочки, проверяет полученные блоки и транзакции, обменивается данными с соседями и позволяет просматривать состояние сети.</p>
+</section>
+
+<section class="section-block">
+  <h2>Последовательность действий</h2>
+  <div class="help-grid">
+    <article class="help-card"><span class="help-number">01</span><h3>Вход</h3><p>Откройте главную страницу, проверьте сеть и подключите seed-узел. Создайте кошелёк или войдите по файлу ключа, чтобы получить право создавать блоки.</p></article>
+    <article class="help-card"><span class="help-number">02</span><h3>Создание</h3><p>Введите данные блока, подготовьте шаблон и нажмите «Создать блок». Программа автоматически подбирает nonce.</p></article>
+    <article class="help-card"><span class="help-number">03</span><h3>Просмотр</h3><p>Найдите блок по номеру или хэшу и откройте подробную информацию о заголовке и транзакциях.</p></article>
+    <article class="help-card"><span class="help-number">04</span><h3>Справка</h3><p>Используйте эту страницу, чтобы вспомнить назначение полей и порядок работы приложения.</p></article>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Основные понятия</h2>
+  <div class="concept-list">
+    <article class="concept-row"><div><h3>Хэш блока</h3><p>Цифровой идентификатор заголовка блока. Вычисляется с помощью SHA-256.</p></div><span class="concept-tag">ИДЕНТИФИКАТОР</span></article>
+    <article class="concept-row"><div><h3>Предыдущий хэш</h3><p>Хэш родительского блока. Он связывает блоки в последовательную цепочку.</p></div><span class="concept-tag">СВЯЗЬ</span></article>
+    <article class="concept-row"><div><h3>Nonce</h3><p>Число, которое майнер подбирает при Proof-of-Work, пока хэш заголовка не удовлетворит target.</p></div><span class="concept-tag">СЧЁТЧИК</span></article>
+    <article class="concept-row"><div><h3>Корень Меркла</h3><p>Общий хэш транзакций блока. Позволяет связать содержимое блока с его заголовком.</p></div><span class="concept-tag">ТРАНЗАКЦИИ</span></article>
+    <article class="concept-row"><div><h3>Genesis block</h3><p>Первый блок сети с номером 0. Он задаётся параметрами протокола и одинаков у совместимых узлов.</p></div><span class="concept-tag">НАЧАЛО ЦЕПИ</span></article>
+    <article class="concept-row"><div><h3>Seed-узел</h3><p>Первый известный адрес помогает новому узлу найти соседей. Он не получает специальных прав на создание или проверку блоков.</p></div><span class="concept-tag">ПОДКЛЮЧЕНИЕ</span></article>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Что делать при ошибках</h2>
+  <div class="help-grid">
+    <article class="help-card"><h3>Не удаётся подключиться</h3><p>Проверьте IP-адрес и порт соседнего узла. Убедитесь, что оба узла используют одну сеть и запущены.</p></article>
+    <article class="help-card"><h3>Блок не создаётся</h3><p>Проверьте текст данных, завершите предыдущий майнинг и убедитесь, что узел подключён к рабочему локальному окружению.</p></article>
+    <article class="help-card"><h3>Блок не найден</h3><p>Проверьте номер или полный хэш. Сброс поиска показывает все блоки локальной цепочки.</p></article>
+    <article class="help-card"><h3>Нет связи с сетью</h3><p>Обновите состояние и повторите подключение к известному узлу. Локальное приложение может работать и без соседей.</p></article>
+  </div>
+</section>
+{% endblock %}
